@@ -1,0 +1,73 @@
+# Conditioned geometry. The published checkpoint is from the 60k WSD schedule.
+seed: 42
+steps: 39000
+save_every: 1000
+accumulate: 1
+grad_clip: 1.0
+gradient_checkpointing: true
+
+optimizer:
+  lr: 0.0001
+  multipliers: {patch_embed: 0.05, recurrent_blocks: 0.1, cond_embed: 1.0}
+  betas: [0.9, 0.999]
+  weight_decay: 0.01
+  eps: 1.0e-08
+schedule: {kind: wsd, warmup: 500, total: 60000, decay_steps: 30000, min_ratio: 0.01}
+priors:
+  probabilities: [0.5, 0.5, 0.5]
+  depth_keep: [0.2, 1.0]
+  depth_noise: 0.05
+# Point, radial depth (with synthetic edge loss), ray and pose weights.
+loss: {pmap: 1.0, range: 1.0, ray: 1.0, cam: 1.0}
+
+# Dataset names match the optional dataset field in a scene record.
+data:
+  side: 504
+  max_views: 24
+  erp_counts: {2: 0.1, 3: 0.1, 4: 0.1, 5: 0.15, 6: 0.15, 7: 0.15, 8: 0.25}
+  repeat_factors:
+    matterport_pano: 0.779
+    realsee_real_pano: 0.416
+    realsee_synthetic_pano: 0.091
+    gibson_tiny_pano: 1.072
+    gibson_medium_pano: 1.072
+    gibson_full_pano: 1.072
+    gibson_fullplus_pano: 1.072
+    stanford2d3ds_pano: 1.624
+    internscenes_pano: 0.11
+    threedfront_pano: 0.1
+    scannetpp_panocam: 1.5
+    omnirooms_pano: 4.0
+    habi_pano: 0.9
+    ase_pano: 0.2
+    cmevs_pano: 2.0
+    matterport_pano_ring: 0.181
+    realsee_real_pano_ring: 0.096
+    realsee_synthetic_pano_ring: 0.021
+    gibson_tiny_pano_ring: 0.248
+    gibson_medium_pano_ring: 0.248
+    gibson_full_pano_ring: 0.248
+    gibson_fullplus_pano_ring: 0.248
+    stanford2d3ds_pano_ring: 0.376
+    internscenes_pano_ring: 0.026
+    threedfront_pano_ring: 0.023
+    scannetpp_panocam_ring: 0.35
+    omnirooms_pano_ring: 0.9
+    habi_pano_ring: 0.207
+    ase_pano_ring: 0.046
+    cmevs_pano_ring: 0.46
+    hypersim_cut3r: 2.57
+    scannet_cut3r: 0.935
+    blendedmvs_cut3r: 2.12
+    mvs_synth_cut3r: 4.52
+    megadepth_cut3r: 2.68
+    arkitscenes_cut3r: 0.304
+    tartanair_cut3r: 1.21
+    tav2_wb_wai: 7.6
+    mpsd_wai: 0.00516
+    scannetpp_cut3r: 2.94
+    wild_rgbd_cut3r: 0.132
+    vkitti_cut3r: 3.1
+    co3d_cut3r: 0.0835
+    spring_cut3r: 4.5
+    bedlam_cut3r: 5.6

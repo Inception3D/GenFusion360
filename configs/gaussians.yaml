@@ -1,0 +1,57 @@
+# Frozen geometry and global Gaussian head. The 15k model uses the original 100k LR horizon.
+seed: 2026
+steps: 15000
+save_every: 1000
+accumulate: 1
+grad_clip: 1.0
+
+optimizer:
+  lr: 0.0003
+  weight_decay: 0.05
+  betas: [0.9, 0.95]
+  eps: 1.0e-08
+schedule: {kind: cosine, warmup: 3000, total: 100000, min_ratio: 0.1}
+model: {anchor_budget: 131072, sampling: texture_hybrid, face_size: 256, knn_chunk: 4096}
+loss: {l1: 1.0, lpips: 0.5, depth: 0.05, anisotropy: 1.0, confidence: 1.0}
+skip_depth: [realsee_real_pano, hm3d_mvl]
+
+# Dataset names match the optional dataset field in a scene record.
+data:
+  side: 504
+  erp_context: [2, 5]
+  erp_target: [1, 4]
+  pinhole_max: 24
+  pinhole_decay: 0.5
+  all_view_probability: 0.2
+  repeat_factors:
+    realsee_real_pano: 0.726
+    realsee_synthetic_pano: 0.08
+    gibson_tiny_pano: 1.508
+    gibson_medium_pano: 1.508
+    gibson_full_pano: 1.508
+    gibson_fullplus_pano: 1.508
+    matterport_pano: 0.799
+    scannetpp_panocam: 0.96
+    threedfront_pano: 0.041
+    internscenes_pano: 0.031
+    omnirooms_pano: 4.0
+    interiorgs_pano: 0.886
+    habi_pano: 0.671
+    ase_pano: 0.121
+    cmevs_pano: 1.282
+    realsee_synthetic_pano_ring: 0.025
+    gibson_tiny_pano_ring: 0.4
+    gibson_medium_pano_ring: 0.4
+    gibson_full_pano_ring: 0.4
+    gibson_fullplus_pano_ring: 0.4
+    matterport_pano_ring: 0.207
+    scannetpp_panocam_ring: 0.344
+    threedfront_pano_ring: 0.021
+    interiorgs_pano_ring: 0.226
+    habi_pano_ring: 0.112
+    ase_pano_ring: 0.02
+    cmevs_pano_ring: 0.427
+    hypersim_cut3r: 5.863
+    scannet_cut3r: 1.527
+    arkitscenes_cut3r: 0.437
+    hm3d_mvl: 1.285

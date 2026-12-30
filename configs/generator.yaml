@@ -1,0 +1,54 @@
+seed: 4
+steps: 12000
+save_every: 500
+accumulate: 2
+grad_clip: 1.0
+gradient_checkpointing: true
+
+optimizer:
+  lr: 5.0e-05
+  patch_lr: 0.0001
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+  eps: 1.0e-08
+schedule: {kind: cosine, warmup: 1000, total: 20000, min_ratio: 0.1, warmup_start: 0.1}
+lora: {rank: 128, alpha: 128.0}
+freeze_pretrained_patch_columns: true
+ema: {decay: 0.999, every: 4, warmup: true}
+shift: 5.0
+dropout: {condition: 0.1, text: 0.1, render: 0.15}
+render: {side: 504, anchors: 131072, max_inputs: 12, max_erp_inputs: 5}
+
+# Dataset names match the optional dataset field in a scene record.
+data:
+  height: 480
+  max_views: 20
+  kind_shares: {erp: 0.8, pinhole: 0.2}
+  erp:
+    num_sources: {'2': 0.5, '3': 0.3, 4-6: 0.2}
+    num_targets: {'1': 0.15, '2': 0.25, '3': 0.25, 4-6: 0.2, 7-10: 0.1, 11-14: 0.05}
+    weights:
+      matterport3d: 0.1
+      realsee_real: 0.08
+      realsee_synthetic: 0.05
+      gibson_full: 0.045
+      gibson_fullplus: 0.015
+      gibson_medium: 0.015
+      gibson_tiny: 0.01
+      stanford2d3ds: 0.04
+      scannetpp_panocam: 0.04
+      habi: 0.21
+      interiorgs: 0.05
+  pinhole:
+    num_sources: {'2': 0.28, '3': 0.22, 4-6: 0.25, 7-12: 0.25}
+    num_targets: {'1': 0.1, '2': 0.2, '3': 0.2, 4-6: 0.3, 7-8: 0.2}
+    weights:
+      wai_mpsd: 2
+      wai_tav2_wb: 1
+      wai_dl3dv: 3
+      wai_scannetppv2: 1.5
+      blendedmvs: 1
+      megadepth: 1.5
+      mvs_synth: 1
+      wai_ase: 1
+      wai_unrealstereo4k: 0.25

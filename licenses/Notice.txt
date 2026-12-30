@@ -1,0 +1,3 @@
+GenFusion360 adapts view visibility functions in genfusion360/reconstruction/frustum.py from HunyuanWorld-Mirror.
+
+Tencent HunyuanWorld-Mirror is licensed under the Tencent HunyuanWorld-Mirror Community License Agreement, Copyright © 2025 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate
